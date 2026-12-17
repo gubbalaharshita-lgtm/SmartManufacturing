@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Machine History</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1f2937;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #6b7280;
+            margin-bottom: 30px;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            margin: 25px auto;
+            max-width: 1100px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #1f2937;
+            margin-top: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #1f2937;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+
+        .normal {
+            color: green;
+            font-weight: bold;
+        }
+
+        .warning {
+            color: #d97706;
+            font-weight: bold;
+        }
+
+        .critical {
+            color: red;
+            font-weight: bold;
+        }
+
+        .empty {
+            color: #6b7280;
+            padding: 15px;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 18px;
+            background-color: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .back-button:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>📊 Machine History</h1>
+
+    <p class="subtitle">
+        Daily, weekly and complete machine monitoring data
+    </p>
+
+
+    <!-- TODAY'S DATA -->
+
+    <div class="section">
+
+        <h2>📅 Today's Data</h2>
+
+        {% if today_data %}
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Machine</th>
+                <th>Temperature</th>
+                <th>Vibration</th>
+                <th>Power</th>
+                <th>Status</th>
+                <th>Recorded At</th>
+            </tr>
+
+            {% for record in today_data %}
+
+                {% set temp = record["temperature"] %}
+                {% set vibration = record["vibration"] %}
+
+                {% if temp >= 90 or vibration >= 8 %}
+                    {% set status = "Critical" %}
+                    {% set status_class = "critical" %}
+
+                {% elif temp >= 80 or vibration >= 6 %}
+                    {% set status = "Warning" %}
+                    {% set status_class = "warning" %}
+
+                {% else %}
+                    {% set status = "Normal" %}
+                    {% set status_class = "normal" %}
+                {% endif %}
+
+                <tr>
+                    <td>{{ record["id"] }}</td>
+                    <td>{{ record["name"] }}</td>
+                    <td>{{ record["temperature"] }} °C</td>
+                    <td>{{ record["vibration"] }} mm/s</td>
+                    <td>{{ record["power"] }} kW</td>
+
+                    <td class="{{ status_class }}">
+                        {{ status }}
+                    </td>
+
+                    <td>{{ record["recorded_at"] }}</td>
+                </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        <p class="empty">
+            No machine data recorded today.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- LAST 7 DAYS -->
+
+    <div class="section">
+
+        <h2>📆 Last 7 Days</h2>
+
+        {% if last_7_days %}
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Machine</th>
+                <th>Temperature</th>
+                <th>Vibration</th>
+                <th>Power</th>
+                <th>Status</th>
+                <th>Recorded At</th>
+            </tr>
+
+            {% for record in last_7_days %}
+
+                {% set temp = record["temperature"] %}
+                {% set vibration = record["vibration"] %}
+
+                {% if temp >= 90 or vibration >= 8 %}
+                    {% set status = "Critical" %}
+                    {% set status_class = "critical" %}
+
+                {% elif temp >= 80 or vibration >= 6 %}
+                    {% set status = "Warning" %}
+                    {% set status_class = "warning" %}
+
+                {% else %}
+                    {% set status = "Normal" %}
+                    {% set status_class = "normal" %}
+                {% endif %}
+
+                <tr>
+                    <td>{{ record["id"] }}</td>
+                    <td>{{ record["name"] }}</td>
+                    <td>{{ record["temperature"] }} °C</td>
+                    <td>{{ record["vibration"] }} mm/s</td>
+                    <td>{{ record["power"] }} kW</td>
+
+                    <td class="{{ status_class }}">
+                        {{ status }}
+                    </td>
+
+                    <td>{{ record["recorded_at"] }}</td>
+                </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        <p class="empty">
+            No machine records found in the last 7 days.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- COMPLETE MACHINE HISTORY -->
+
+    <div class="section">
+
+        <h2>📚 Complete Machine History</h2>
+
+        <p style="color:#6b7280;">
+            All available machine monitoring records
+        </p>
+
+        {% if history_data %}
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Machine</th>
+                <th>Temperature</th>
+                <th>Vibration</th>
+                <th>Power</th>
+                <th>Status</th>
+                <th>Recorded At</th>
+            </tr>
+
+            {% for record in history_data %}
+
+                {% set temp = record["temperature"] %}
+                {% set vibration = record["vibration"] %}
+
+                {% if temp >= 90 or vibration >= 8 %}
+                    {% set status = "Critical" %}
+                    {% set status_class = "critical" %}
+
+                {% elif temp >= 80 or vibration >= 6 %}
+                    {% set status = "Warning" %}
+                    {% set status_class = "warning" %}
+
+                {% else %}
+                    {% set status = "Normal" %}
+                    {% set status_class = "normal" %}
+                {% endif %}
+
+                <tr>
+                    <td>{{ record["id"] }}</td>
+                    <td>{{ record["name"] }}</td>
+                    <td>{{ record["temperature"] }} °C</td>
+                    <td>{{ record["vibration"] }} mm/s</td>
+                    <td>{{ record["power"] }} kW</td>
+
+                    <td class="{{ status_class }}">
+                        {{ status }}
+                    </td>
+
+                    <td>{{ record["recorded_at"] }}</td>
+                </tr>
+
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        <p class="empty">
+            No machine history available.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- BACK TO DASHBOARD -->
+
+    <div style="text-align:center;">
+
+        <a href="/" class="back-button">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #222;
+}
+
+.header {
+    background-color: #1f2937;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+.dashboard {
+    padding: 30px;
+}
+
+.machine-container {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.machine-card {
+    background-color: white;
+    width: 280px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.machine-card h3 {
+    margin-top: 0;
+}
+
+.status {
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.running {
+    color: green;
+}
+
+.warning {
+    color: orange;
+}
+
+.stopped {
+    color: red;
+}
+
+.metric {
+    margin: 12px 0;
+    padding: 10px;
+    background-color: #f1f5f9;
+    border-radius: 8px;
+}
+.history-title {
+    margin-top: 50px;
+}
+
+.charts-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.chart-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.chart-card h3 {
+    margin-bottom: 20px;
+}
+
+.chart-card canvas {
+    width: 100% !important;
+    height: 300px !important;
+}
+
+@media (max-width: 900px) {
+
+    .charts-container {
+        grid-template-columns: 1fr;
+    }
+
+}
